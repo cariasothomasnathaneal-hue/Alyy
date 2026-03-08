@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Sorry Alyyy 🌸</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    text-align:center;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(#ffd6e7,#fff);
+    overflow:hidden;
+}
+
+h1{
+    margin-top:60px;
+    font-size:42px;
+}
+
+p{
+    width:80%;
+    margin:auto;
+    font-size:20px;
+}
+
+button{
+    padding:12px 26px;
+    font-size:18px;
+    border:none;
+    border-radius:12px;
+    margin:15px;
+    cursor:pointer;
+}
+
+#forgive{
+    background:#ff6fa5;
+    color:white;
+}
+
+.lotus{
+    position:absolute;
+    font-size:30px;
+}
+
+#game{
+    margin-top:25px;
+    font-size:20px;
+}
+
+#basket{
+    position:absolute;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:42px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Sorry Alyyy 🌸</h1>
+
+<p>
+Alyyy, sorry kasi late ako umuwi. Wala na kasi masyadong masakyan
+kaya natagalan ako makauwi. I hope you understand and I hope you
+can forgive me. You mean a lot to me. 🌸
+</p>
+
+<button id="forgive">Forgive Me ❤️</button>
+
+<div id="game">
+Catch the lotus flowers for Alyyy 🌸
+<br>
+Score: <span id="score">0</span>
+</div>
+
+<div id="basket">🧺</div>
+
+<script>
+
+let score = 0;
+let basket = document.getElementById("basket");
+
+document.addEventListener("mousemove", e=>{
+    basket.style.left = e.clientX + "px";
+});
+
+function createLotus(){
+
+    let lotus = document.createElement("div");
+    lotus.className="lotus";
+    lotus.innerHTML="🌸";
+
+    lotus.style.left=Math.random()*window.innerWidth+"px";
+    lotus.style.top="-20px";
+
+    document.body.appendChild(lotus);
+
+    let fall = setInterval(()=>{
+        lotus.style.top = lotus.offsetTop + 4 + "px";
+
+        let lotusRect = lotus.getBoundingClientRect();
+        let basketRect = basket.getBoundingClientRect();
+
+        if(
+            lotusRect.bottom > basketRect.top &&
+            lotusRect.left < basketRect.right &&
+            lotusRect.right > basketRect.left
+        ){
+            score++;
+            document.getElementById("score").innerText = score;
+            lotus.remove();
+            clearInterval(fall);
+        }
+
+        if(lotus.offsetTop > window.innerHeight){
+            lotus.remove();
+            clearInterval(fall);
+        }
+
+    },20);
+}
+
+setInterval(createLotus,1200);
+
+document.getElementById("forgive").onclick=()=>{
+    alert("Thank you Alyyy ❤️ I promise I'll do better.");
+}
+
+</script>
+
+</body>
+</html>
